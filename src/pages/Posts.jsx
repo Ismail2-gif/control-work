@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import { usePostStore } from "../store/postStore";
+import { usePostsStore } from "../store/postsStore";
 
 export default function Posts() {
-  const { posts, fetchPosts } = usePostStore();
+  const { posts, fetchPosts } = usePostsStore();
 
   useEffect(() => {
     fetchPosts();
@@ -10,6 +10,7 @@ export default function Posts() {
 
   return (
     <div>
+      <h2>Посты</h2>
       {posts.map((post) => (
         <div key={post.id}>
           <h3>{post.title}</h3>

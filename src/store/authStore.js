@@ -4,9 +4,9 @@ export const useAuthStore = create((set) => ({
   user: null,
   token: localStorage.getItem("token") || null,
 
-  login: (data) => {
-    localStorage.setItem("token", data.token);
-    set({ user: data.data, token: data.token });
+  login: (user, token) => {
+    localStorage.setItem("token", token);
+    set({ user, token });
   },
 
   logout: () => {
